@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2c5a3f"/><stop offset="1" stop-color="#14301f"/></radialGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d68a"/><stop offset=".5" stop-color="#c99b3e"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f99a3"/><stop offset=".48" stop-color="#f4f6f8"/><stop offset=".52" stop-color="#c3cad1"/><stop offset="1" stop-color="#6d7680"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1c9a3"/><stop offset="1" stop-color="#c98d64"/></linearGradient>
+ <path id="arcTop" d="M 232 512 A 280 280 0 0 1 792 512"/>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<!-- strap ring -->
+<circle cx="512" cy="512" r="330" fill="none" stroke="#5e4214" stroke-width="134"/>
+<circle cx="512" cy="512" r="330" fill="none" stroke="url(#gold)" stroke-width="122"/>
+<circle cx="512" cy="512" r="388" fill="none" stroke="#5e4214" stroke-width="6"/>
+<circle cx="512" cy="512" r="272" fill="none" stroke="#5e4214" stroke-width="6"/>
+<!-- holes along the lower strap -->
+<g fill="#5e4214"><circle cx="690" cy="790" r="9"/><circle cx="745" cy="745" r="9"/><circle cx="790" cy="690" r="9"/></g>
+<!-- buckle at bottom left -->
+<g transform="rotate(45 512 512)">
+ <rect x="440" y="790" width="144" height="128" rx="18" fill="none" stroke="#5e4214" stroke-width="30"/>
+ <rect x="440" y="790" width="144" height="128" rx="18" fill="none" stroke="url(#gold)" stroke-width="20"/>
+ <rect x="505" y="780" width="14" height="150" rx="6" fill="#e6c66f" stroke="#5e4214" stroke-width="4"/>
+</g>
+<!-- motto -->
+<text x="0" y="0" transform="translate(273.6 323.2) rotate(-51.62)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">P</text>
+<text x="0" y="0" transform="translate(319.6 276.5) rotate(-39.25)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">E</text>
+<text x="0" y="0" transform="translate(377.5 239.3) rotate(-26.25)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">R</text>
+<text x="0" y="0" transform="translate(481.4 209.4) rotate(-5.77)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">A</text>
+<text x="0" y="0" transform="translate(553.4 210.7) rotate(7.83)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">R</text>
+<text x="0" y="0" transform="translate(626.9 230.4) rotate(22.20)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">D</text>
+<text x="0" y="0" transform="translate(695.4 269.4) rotate(37.08)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">U</text>
+<text x="0" y="0" transform="translate(749.0 321.4) rotate(51.20)" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="74" fill="#3a2608">A</text>
+<g transform="translate(512 520) scale(0.86) translate(-512 -530)">
+<!-- dagger blade -->
+<path d="M512 250 L548 330 L548 520 L476 520 L476 330 Z" fill="url(#steel)" stroke="#3b4148" stroke-width="6" stroke-linejoin="round"/>
+<line x1="512" y1="268" x2="512" y2="515" stroke="#7d868f" stroke-width="4"/>
+<!-- crossguard -->
+<rect x="410" y="518" width="204" height="34" rx="16" fill="url(#gold)" stroke="#5e4214" stroke-width="6"/>
+<circle cx="410" cy="535" r="20" fill="url(#gold)" stroke="#5e4214" stroke-width="6"/>
+<circle cx="614" cy="535" r="20" fill="url(#gold)" stroke="#5e4214" stroke-width="6"/>
+<!-- grip seen above fist -->
+<rect x="490" y="552" width="44" height="26" fill="#4a2e14" stroke="#2b1a08" stroke-width="5"/>
+<!-- fist: back of a right hand gripping the dagger -->
+<g stroke="#6b3f22" stroke-width="7" stroke-linejoin="round">
+ <path d="M418 600 Q418 572 446 572 L600 572 Q632 572 632 604 L632 700 Q632 726 606 732 L588 736 L588 812 L452 812 L452 734 Q418 724 418 694 Z" fill="url(#skin)"/>
+ <!-- finger knuckles -->
+ <path d="M446 572 Q440 604 452 636" fill="none"/>
+ <path d="M490 576 L488 640" fill="none"/>
+ <path d="M534 576 L534 640" fill="none"/>
+ <path d="M578 576 L582 640" fill="none"/>
+ <!-- thumb wrapping across -->
+ <path d="M420 628 Q424 676 470 684 L566 680 Q590 678 590 660 Q590 642 566 642 L478 644 Q446 642 426 610" fill="#e7b893"/>
+</g>
+<!-- pommel below fist -->
+<rect x="492" y="738" width="40" height="0" fill="none"/>
+<!-- wrist cut (couped) -->
+<rect x="452" y="806" width="136" height="12" fill="#a8704b" stroke="#6b3f22" stroke-width="5"/>
+</g>
+</svg>
