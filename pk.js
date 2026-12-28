@@ -1,0 +1,1 @@
+window.FT_PK={};
