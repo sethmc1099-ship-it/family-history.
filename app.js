@@ -146,6 +146,15 @@ function famHTML(id){const p=by[id],par=[p.fa,p.mo].filter(x=>by[x]),sp=p.sp.fil
  const h=g('Parents',par.map(x=>fcard(x)).join(''),par.length)+g(sp.length>1?'Married':'Married to',sp.map(s=>fcard(s.id,[by[s.id].y,s.m?'m. '+s.m:''].filter(Boolean).join(' · '))).join(''),sp.length)+g(`Children (${ks.length})`,ks.map(c=>fcard(c.id)).join(''),ks.length);
  return h?`<div class="fam3">${h}</div>`:''}
 let person=null;const stack=[];
+
+// "Confirmed using …": the kinds of records behind a confirmed person
+const CTY=[['wills',/\bwills?\b|testament/i],['estate papers',/estate|inventor|probate|administrat/i],['deeds',/\bdeeds?\b|indenture|conveyance/i],['land grants and patents',/patent|land grant|land office|land entr|warrant|\bsurvey|land register|sasine/i],['court records',/court|order book|minutes|chancery|lawsuit|\bsuit\b|petition|trial/i],['parish and church registers',/parish regist|church regist|register of|registers? of|baptis|christen|vestry|church book|meeting minutes|quaker|parish/i],['family Bibles',/\bbible/i],['marriage records',/marriage|\bbond\b|licen[cs]e/i],['census records',/census/i],['tax lists',/\btax|tithable|rent roll|quit ?rent/i],['military and pension records',/pension|muster|military|regiment|bounty|draft card|service record/i],['birth and death certificates',/(birth|death|marriage) certificate|death record|birth record|vital record|social security|numident/i],['gravestones and monuments',/grave|tomb|cemetery|monument|memorial|brass|effigy|epitaph/i],['newspapers',/newspaper|gazette|\bherald\b|journal\b|\btimes\b|obituar/i],['letters',/\bletters?\b|founders online/i],['heralds’ pedigrees',/visitation|pedigree|herald/i],['published histories',/histor|encyclopedia|dictionary|wikipedia|biograph|genealog|\bbook\b|quarterly|magazine|society/i]];
+function ctypes(texts){const t=texts.join(' ');let r=CTY.filter(c=>c[1].test(t)).map(c=>c[0]);if(!r.length)r=['published histories'];r=r.slice(0,6);return r.length===1?r[0]:r.slice(0,-1).join(', ')+' and '+r[r.length-1]}
+function cboxHTML(p,SB){const cf=p.cf||[];const one=cf.length===1&&!cf[0][1]&&/^(His|Her|Their|Named|The|Born|Daughter|Son)\b/.test(cf[0][0]);
+ const src=cf.map(c=>c[0]).concat(SB.rec.map(r=>r[1]));
+ const lead=`<p class="cuse">Confirmed using ${esc(ctypes(src.length?src:(p.bio||[])))}.</p>`;
+ const list=cf.filter(c=>!one||c[1]);
+ return`<div class="qbox cbox"><b>How it’s confirmed</b>${lead}${one?`<p>${esc(cf[0][0])}</p>`:''}${list.length?`<p>From these records:</p><ul>${list.map(c=>`<li>${c[1]?`<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>`:esc(c[0])}</li>`).join('')}</ul>`:(SB.rec.length?'<p>The records are listed below.</p>':'')}</div>`}
 function renderPerson(id){const p=by[id];
  const rel=relation(id),st=STAT[p.st]||STAT.rec;
  const facts=[];
@@ -166,7 +175,7 @@ function renderPerson(id){const p=by[id];
   (facts.length?`<dl class="facts">${facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>`:'')+
   `<div class="story">${SB.life.length?SB.life.map(t=>`<p>${esc(t)}</p>`).join(''):`<p>${p.st==='tree'?'No details found yet beyond the family chart.':(SB.rec.length?'The records found for this person are listed below.':'Only the name, dates and family links are on record so far.')}</p>`}</div>`+
   (p.tl&&p.tl.length?`<h3>In the records</h3><ol class="tl">${p.tl.map(e=>`<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join('')}</ol>`:'')+
-  ((p.st==='rec'||p.st==='new')&&p.cf&&p.cf.length?`<div class="qbox cbox"><b>How it’s confirmed</b>${p.cf.length===1&&!p.cf[0][1]&&/^(His|Her|Their|Named|The|Born|Daughter|Son)\b/.test(p.cf[0][0])?esc(p.cf[0][0]):'From these records:'}<ul>${p.cf.filter(c=>!(p.cf.length===1&&!c[1]&&/^(His|Her|Their|Named|The|Born|Daughter|Son)\b/.test(c[0]))).map(c=>`<li>${c[1]?`<a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>`:esc(c[0])}</li>`).join('')}</ul></div>`:'')+(p.q&&!(p.st==='rec'||p.st==='new')?`<div class="qbox"><b>${p.st==='doubt'?'Why it’s questionable':'Why it’s unconfirmed'}</b>${esc(p.q)}</div>`:'')+
+  ((p.st==='rec'||p.st==='new')&&!LIVING.has(p.id)?cboxHTML(p,SB):'')+(p.q&&!(p.st==='rec'||p.st==='new')?`<div class="qbox"><b>${p.st==='doubt'?'Why it’s questionable':'Why it’s unconfirmed'}</b>${esc(p.q)}</div>`:'')+
   recHTML(SB.rec)+(SB.tales.length||SB.chk.length?`<div class="recs">${foldHTML('Stories from family trees',SB.tales)}${foldHTML('Research notes',SB.chk)}</div>`:'')+
   `<div class="acts"><button class="btn p" data-map="${id}">Show on the family tree</button>${par.length?`<button class="btn" data-anc="${id}">See ${id===me?'your':'their'} ancestors</button>`:''}</div>`+
   sec(`Brothers and sisters (${sb.length})`,sb.map(c=>row(c.id,c.y||'')).join(''))+
