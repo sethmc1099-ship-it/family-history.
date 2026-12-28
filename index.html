@@ -46,7 +46,7 @@ h1,h2,h3{text-wrap:balance}
 [hidden]{display:none!important}
 .hm-arms,:root[data-theme="dark"] .hm-arms{background:none!important;box-shadow:none!important;padding:0!important;border:0!important;margin:4px auto 8px}.hm-arms img{width:min(210px,55vw)!important;filter:none!important}
 </style>
-<meta name="ft-build" content="1798432056029">
+<meta name="ft-build" content="1798432368217">
 <script>(function(){if(!/mcintyrefamilyhistory\.com$/.test(location.hostname))return;var me=document.querySelector('meta[name=ft-build]').content;function chk(){fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ft-build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem("ftb")===m[1])return;sessionStorage.setItem("ftb",m[1])}catch(e){}location.reload()}}).catch(function(){})}addEventListener("load",chk);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
@@ -7911,12 +7911,12 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 
 <p class="boot" id="boot" hidden>The family data did not load. Reload the page to try again.</p>
 
-<script src="data.js?v=1798432056029"></script>
-<script src="photos.js?v=1798432056029"></script>
-<script src="pk.js?v=1798432056029"></script>
-<script src="layout.js?v=1798432056029"></script>
-<script src="app.js?v=1798432056029"></script>
-<script src="map.js?v=1798432056029"></script>
+<script src="data.js?v=1798432368217"></script>
+<script src="photos.js?v=1798432368217"></script>
+<script src="pk.js?v=1798432368217"></script>
+<script src="layout.js?v=1798432368217"></script>
+<script src="app.js?v=1798432368217"></script>
+<script src="map.js?v=1798432368217"></script>
 <style id="docscroll">
 /* Phones: the page itself scrolls (so Safari's bars can shrink), tabs stay fixed at the bottom and fill the space below them. */
 @media (max-width:899px){
@@ -7932,6 +7932,21 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
  html.ds .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background-color:#efe3c9;background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
  html.ds .tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px;background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
 }
+
+/* status tags: green confirmed, yellow not confirmed, orange questionable */
+:root{--okbg:#cce6bf;--okfg:#22602a;--okbd:#93c486;--ncbg:#f8eaa6;--ncfg:#7a5800;--ncbd:#e6c95e;--qbg:#f9cba0;--qfg:#983c08;--qbd:#e8955a}
+:root[data-theme="dark"]{--okbg:#24402a;--okfg:#9fd8a0;--okbd:#3f6e45;--ncbg:#463b12;--ncfg:#f0d36a;--ncbd:#7a6420;--qbg:#4a2a14;--qfg:#f5ad78;--qbd:#83491f}
+.tag,.tg{display:inline-flex!important;align-items:center;gap:4px;border-radius:999px!important;font:700 10.5px/1 var(--display)!important;letter-spacing:.1em!important;text-transform:uppercase;padding:4px 9px 3px!important;border:1px solid transparent!important;box-shadow:none!important}
+.tag::before,.tg::before{font:700 11px/1 system-ui,sans-serif;letter-spacing:0}
+.tag.rec,.tag.new,.key .tag.rec,.pbody .stat .tag.rec,.tg.p{background:var(--okbg)!important;color:var(--okfg)!important;border-color:var(--okbd)!important}
+.tag.rec::before,.tag.new::before,.tg.p::before{content:"✓"}
+.tag.unconf,.tag.tree,.tg.l{background:var(--ncbg)!important;color:var(--ncfg)!important;border-color:var(--ncbd)!important}
+.tag.unconf::before,.tag.tree::before,.tg.l::before{content:"?"}
+.tag.doubt,.tg.d{background:var(--qbg)!important;color:var(--qfg)!important;border-color:var(--qbd)!important}
+.tag.doubt::before,.tg.d::before{content:"!"}
+.pbody .stat .tag{font-size:12px!important;padding:5px 12px 4px!important}
+.tale[open] .tg{display:none!important}
+#v-stories .tale:has(.tg.p){border-left-color:var(--okbd)!important}#v-stories .tale:has(.tg.l){border-left-color:var(--ncbd)!important}#v-stories .tale:has(.tg.d){border-left-color:var(--qbd)!important}
 </style>
 <script>
 (function(){

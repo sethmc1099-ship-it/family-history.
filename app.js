@@ -68,7 +68,7 @@ function relation(id){
 const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function row(id,meta){const p=by[id];if(!p)return '';
  const m=meta!=null?meta:[p.y,lineName(p.ln)].filter(Boolean).join(' · ');
- const tag=LIVING.has(id)?'<span></span>':p.st==='doubt'?'<span class="tag doubt">questionable</span>':(p.st==='unconf'||p.st==='tree')?'<span class="tag unconf">not confirmed</span>':'<span></span>';
+ const tag=LIVING.has(id)?'<span></span>':p.st==='doubt'?'<span class="tag doubt">questionable</span>':(p.st==='unconf'||p.st==='tree')?'<span class="tag unconf">not confirmed</span>':(p.st==='rec'||p.st==='new')?'<span class="tag rec">confirmed</span>':'<span></span>';
  return `<button class="row${ANC.has(id)?' dl':''}" data-id="${p.id}" style="--c:${LC[p.ln]||'var(--rule)'}"><span class="bar"></span><span><span class="rn">${esc(p.n)}</span>${m?`<span class="rm">${esc(m)}</span>`:''}</span>${tag}${CHEV}</button>`}
 const rows=h=>`<div class="rows">${h}</div>`;
 
