@@ -7,6 +7,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Family History">
+<meta name="theme-color" content="#e5d6b8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <meta name="claude:search" content="A family history of the McIntyre, Pollard, Donahue, Parker and allied families, from about 1560 to today. Browse ancestors one generation at a time, open any person to read their story and sources, move around a tree map of the direct line or of everyone, or search all the names. A calm, phone-first genealogy browser, also known as a pedigree chart or family history.">
 <style>
@@ -6269,15 +6273,17 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 <style id="docscroll">
 /* Phones: the page itself scrolls (so Safari's bars can shrink), tabs stay fixed at the bottom and fill the space below them. */
 @media (max-width:899px){
- html{background-color:#efe4c9}
+ html{background-color:#e5d6b8}
  html.ds,html.ds body{height:auto}
- html.ds body{min-height:100%}
+ html.ds body{min-height:100%;padding-top:env(safe-area-inset-top)}
  html.ds .app{height:auto;display:block;min-height:100vh;padding-bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom))}
  html.ds main{position:static;overflow:visible;min-height:0}
  html.ds main>.view{position:static;inset:auto;overflow:visible;min-height:calc(100vh - var(--tabh,64px))}
- html.ds main>.view.tree{position:fixed;top:0;left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));overflow:hidden;min-height:0;z-index:2}
- html.ds .person{position:fixed;top:0;left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));z-index:20}
+ html.ds main>.view.tree{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));overflow:hidden;min-height:0;z-index:2}
+ html.ds .person{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));z-index:20}
  html.ds .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
+ html.ds .tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px;background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
+ html.ds body::before{content:"";position:fixed;left:0;right:0;bottom:100%;height:300px;background-color:#e5d6b8;z-index:40}
 }
 </style>
 <script>
