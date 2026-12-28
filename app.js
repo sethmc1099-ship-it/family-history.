@@ -511,7 +511,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));closeDoc();
  else if(VIEWS.includes(h)){if(person!=null){person=null;stack.length=0;$('#person').hidden=true;$('#app').classList.remove('has-person')}if(view!==h)setView(h)}}
 window.addEventListener('hashchange',route);
 
-{const yrs=[];P.forEach(p=>{const m=((p.y||'')+' '+(p.b||'')).match(/\b1[0-9]\d\d\b/g);if(m)m.forEach(v=>yrs.push(+v))});const first=yrs.length?Math.min(...yrs):1562;$('#count').textContent=`${P.length} people (${first}–${new Date().getFullYear()})`;}
+{const yrs=[];P.forEach(p=>{const m=(p.y||'').match(/(?<!\d)\d{3,4}(?!\d)/g);if(m)m.forEach(v=>{v=+v;if(v>=500&&v<=2100)yrs.push(v)})});const first=yrs.length?Math.min(...yrs):635;$('#count').textContent=`${P.length} people (${first}–${new Date().getFullYear()})`;}
 $('#srcs').innerHTML=Object.keys(S).map(k=>`<li><a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>${docBtn(k)}</li>`).join('');
 $('#doclist').innerHTML=Object.keys(DOCS).map(k=>`<button class="row prow" data-doc="${k}"><svg class="pin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span><span class="rn">${esc(DOCS[k].querySelector('h2').textContent)}</span><span class="rm">${esc(DOCS[k].dataset.meta||'')}</span></span>${CHEV}</button>`).join('');
 const IC={tree:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14l-3-3M12 15l3.5-3.5"/><path d="M7.5 15.5a4 4 0 0 1-.9-7.6 5.5 5.5 0 0 1 10.8 0 4 4 0 0 1-.9 7.6z"/></svg>',anc:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="5" rx="1"/><rect x="2" y="16" width="8" height="5" rx="1"/><rect x="14" y="16" width="8" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>',
@@ -525,7 +525,7 @@ function srcCount(){const nm=u=>u.replace(/[.,;]+$/,'').replace(/^http:/,'https:
  ['#v-stories','#v-places'].forEach(q=>{const e=$(q);if(e)add(e.innerHTML)});return U.size+N.size}
 function renderHome(){const tales=$$('#v-stories details.tale'),places=$$('#v-places details.tale').length,day=Math.floor(Date.now()/864e5);
  const anc=ANC.size-1,gens=Math.max(0,...[...ANC.values()].map(v=>v.g));
- const yrs=[];P.forEach(p=>{const m=((p.y||'')+' '+(p.b||'')).match(/\b1[0-9]\d\d\b/g);if(m)m.forEach(v=>yrs.push(+v))});const first=yrs.length?Math.min(...yrs):'';
+ const yrs=[];P.forEach(p=>{const m=(p.y||'').match(/(?<!\d)\d{3,4}(?!\d)/g);if(m)m.forEach(v=>{v=+v;if(v>=500&&v<=2100)yrs.push(v)})});const first=yrs.length?Math.min(...yrs):'';
  const arms=PH.find(x=>x.f==='ph/fam_mcintyre_arms.jpg');
  const n=tales.length>1?1+day%(tales.length-1):0,t=tales[n];
  const tk=t&&t.querySelector('.sub'),th=t&&t.querySelector('.h');
