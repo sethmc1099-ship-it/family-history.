@@ -45,8 +45,9 @@ button{cursor:pointer}
 h1,h2,h3{text-wrap:balance}
 [hidden]{display:none!important}
 .hm-arms,:root[data-theme="dark"] .hm-arms{background:none!important;box-shadow:none!important;padding:0!important;border:0!important;margin:4px auto 8px}.hm-arms img{width:min(210px,55vw)!important;filter:none!important}
+.asearch{margin:14px 0 4px}
 </style>
-<meta name="ft-build" content="1798433545068">
+<meta name="ft-build" content="1798433733616">
 <script>(function(){if(!/mcintyrefamilyhistory\.com$/.test(location.hostname))return;var me=document.querySelector('meta[name=ft-build]').content;function chk(){fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ft-build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem("ftb")===m[1])return;sessionStorage.setItem("ftb",m[1])}catch(e){}location.reload()}}).catch(function(){})}addEventListener("load",chk);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
@@ -127,6 +128,7 @@ main{grid-area:main;position:relative;min-height:0;overflow:hidden}
 <div class="pbar vbar" hidden><button data-vback="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="vbt">Back</span></button></div>
  <div class="wrap">
   <div class="vseg" role="group" aria-label="Show"><button data-v="ancestors">Your ancestors</button><button data-v="people">Everyone</button></div>
+  <div class="search asearch"><input id="aq" type="search" placeholder="Search a name, place or year" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search everyone"></div>
   <div class="lead">
    <h2 id="anc-h">Your ancestors</h2>
    <p id="anc-sub">One generation at a time. Tap a name to read their story.</p>
@@ -7911,12 +7913,12 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 
 <p class="boot" id="boot" hidden>The family data did not load. Reload the page to try again.</p>
 
-<script src="data.js?v=1798433545068"></script>
-<script src="photos.js?v=1798433545068"></script>
-<script src="pk.js?v=1798433545068"></script>
-<script src="layout.js?v=1798433545068"></script>
-<script src="app.js?v=1798433545068"></script>
-<script src="map.js?v=1798433545068"></script>
+<script src="data.js?v=1798433733616"></script>
+<script src="photos.js?v=1798433733616"></script>
+<script src="pk.js?v=1798433733616"></script>
+<script src="layout.js?v=1798433733616"></script>
+<script src="app.js?v=1798433733616"></script>
+<script src="map.js?v=1798433733616"></script>
 <style id="docscroll">
 /* Phones: the page itself scrolls (so Safari's bars can shrink), tabs stay fixed at the bottom and fill the space below them. */
 @media (max-width:899px){
@@ -7966,5 +7968,6 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 })();
 </script>
 
+<script>(function(){var a=document.getElementById('aq');if(!a)return;function go(){var v=a.value;if(!v.trim())return;var b=document.querySelector('#v-ancestors [data-v="people"]');if(b)b.click();var q=document.getElementById('q');q.focus();q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));try{q.setSelectionRange(v.length,v.length)}catch(e){}a.value=''}a.addEventListener('input',go);a.addEventListener('keydown',function(e){if(e.key==='Enter')go()})})();</script>
 </body>
 </html>
