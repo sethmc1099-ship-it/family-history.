@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our Family History</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -6266,5 +6266,39 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 <script src="layout.js"></script>
 <script src="app.js"></script>
 <script src="map.js"></script>
+<style id="docscroll">
+/* Phones: the page itself scrolls (so Safari's bars can shrink), tabs stay fixed at the bottom and fill the space below them. */
+@media (max-width:899px){
+ html{background-color:#efe4c9}
+ html.ds,html.ds body{height:auto}
+ html.ds body{min-height:100%}
+ html.ds .app{height:auto;display:block;min-height:100vh;padding-bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom))}
+ html.ds main{position:static;overflow:visible;min-height:0}
+ html.ds main>.view{position:static;inset:auto;overflow:visible;min-height:calc(100vh - var(--tabh,64px))}
+ html.ds main>.view.tree{position:fixed;top:0;left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));overflow:hidden;min-height:0;z-index:2}
+ html.ds .person{position:fixed;top:0;left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));z-index:20}
+ html.ds .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
+}
+</style>
+<script>
+(function(){
+ var mq=matchMedia('(max-width:899px)'),R=document.documentElement;
+ function on(){return mq.matches}
+ R.classList.toggle('ds',on());
+ var se=function(){return document.scrollingElement||R};
+ var d=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop');
+ document.querySelectorAll('main>.view:not(.tree)').forEach(function(v){
+  Object.defineProperty(v,'scrollTop',{configurable:true,
+   get:function(){return on()?se().scrollTop:d.get.call(this)},
+   set:function(y){if(on()){if(!this.hidden)window.scrollTo(0,y)}else d.set.call(this,y)}});
+  var gb=v.getBoundingClientRect;
+  v.getBoundingClientRect=function(){var r=gb.call(this);if(!on())return r;return {top:0,left:r.left,right:r.right,bottom:innerHeight,width:r.width,height:innerHeight,x:r.left,y:0}};
+ });
+ function fit(){var t=document.querySelector('.tabs');if(!t)return;var pb=parseFloat(getComputedStyle(t).paddingBottom)||0;R.style.setProperty('--tabh',(t.getBoundingClientRect().height-pb)+'px')}
+ fit();addEventListener('resize',fit);
+ mq.addEventListener('change',function(){R.classList.toggle('ds',on());fit()});
+})();
+</script>
+
 </body>
 </html>
