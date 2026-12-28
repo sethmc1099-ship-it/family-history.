@@ -532,7 +532,7 @@ function renderHome(){const tales=$$('#v-stories details.tale'),places=$$('#v-pl
  const pool=PH.filter(x=>x.f&&x.pt&&x.ids.some(i=>ANC.has(i)));const pick=[];for(let i=0;i<Math.min(10,pool.length);i++)pick.push(pool[(day*7+i*13)%pool.length]);
  const album=[...new Set(pick)];
  const go=(attr,ic,b,sp,w)=>`<button ${attr}${w?' class="wide"':''}>${ic}<b>${b}</b><span>${sp}</span></button>`;
- $('#home').innerHTML=`<h2>The McIntyre Family Genealogy</h2>`+(arms?`<button class="hm-arms" data-ph="${arms.i}" aria-label="The McIntyre coat of arms"><img src="${pkSrc(arms.f)}" data-f="${esc(arms.f)}" alt=""></button>`:'')+
+ $('#home').innerHTML=`<h2>The McIntyre Family Genealogy</h2>`+(arms?`<button class="hm-arms" data-ph="${arms.i}" aria-label="The McIntyre coat of arms"><img src="crest.webp" alt=""></button>`:'')+
 
   `<div class="hm-stats"><span><b>${P.length.toLocaleString()}</b> Ancestors &amp; their siblings, Going back <b>${gens}</b> generations</span>${first?`<span class="hm-yrs">(${first}–2002)</span>`:''}<span class="hm-yrs">Built from over ${(Math.floor(srcCount()/100)*100).toLocaleString()} sources</span></div>`+
   `<div class="hm-h">Start here</div><div id="hm-pick"></div>`+
