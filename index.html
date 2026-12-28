@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Family History">
-<meta name="theme-color" content="#e5d6b8">
+<meta name="theme-color" content="#ecdec1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -44,6 +44,8 @@ button{cursor:pointer}
 h1,h2,h3{text-wrap:balance}
 [hidden]{display:none!important}
 </style>
+<meta name="ft-build" content="1798429016699">
+<script>(function(){if(!/mcintyrefamilyhistory\.com$/.test(location.hostname))return;var me=document.querySelector('meta[name=ft-build]').content;function chk(){fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ft-build" content="([^"]+)"/);if(m&&m[1]!==me){try{if(sessionStorage.getItem("ftb")===m[1])return;sessionStorage.setItem("ftb",m[1])}catch(e){}location.reload()}}).catch(function(){})}addEventListener("load",chk);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -6668,7 +6670,8 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
 <style id="docscroll">
 /* Phones: the page itself scrolls (so Safari's bars can shrink), tabs stay fixed at the bottom and fill the space below them. */
 @media (max-width:899px){
- html{background-color:#e5d6b8}
+ html,html.ds body{background-color:#ecdec1}
+ html.ds .app::after{position:absolute;display:none}
  html.ds,html.ds body{height:auto}
  html.ds body{min-height:100%;padding-top:env(safe-area-inset-top)}
  html.ds .app{height:auto;display:block;min-height:100vh;padding-bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom))}
@@ -6676,9 +6679,8 @@ body{font:16px/1.55 var(--body);background-color:var(--paper);background-image:v
  html.ds main>.view{position:static;inset:auto;overflow:visible;min-height:calc(100vh - var(--tabh,64px))}
  html.ds main>.view.tree{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));overflow:hidden;min-height:0;z-index:2}
  html.ds .person{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:calc(var(--tabh,64px) + env(safe-area-inset-bottom));z-index:20}
- html.ds .tabs{position:fixed;left:0;right:0;bottom:-320px;z-index:30;padding-bottom:calc(320px + env(safe-area-inset-bottom));box-shadow:0 320px 0 320px #ecdec1;background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
+ html.ds .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom);background-color:#efe3c9;background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
  html.ds .tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px;background-color:var(--paper);background-image:linear-gradient(rgba(241,231,207,.6),rgba(241,231,207,.6)),var(--grain);background-size:auto,512px 512px}
- html.ds body::before{content:"";position:fixed;left:0;right:0;bottom:100%;height:300px;background-color:#e5d6b8;z-index:40}
 }
 </style>
 <script>
